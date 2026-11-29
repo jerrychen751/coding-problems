@@ -1,8 +1,8 @@
 import unittest
-from procurement_form.enums import QuestionFormat, ConditionOperator
+from procurement_form.enums import LogicalOperator, QuestionFormat, ConditionOperator
 from procurement_form.models import Form, Question, Answer
-from procurement_form.conditions import Condition
-from procurement_form.service import evaluate_condition, filter_conditions_met, get_form_question
+from procurement_form.conditions import Condition, LogicalCondition
+from procurement_form.service import evaluate_condition, evaluate_logical_condition, filter_conditions_met, get_form_question
 
 
 class TestProcurementForm(unittest.TestCase):
@@ -14,7 +14,8 @@ class TestProcurementForm(unittest.TestCase):
             QuestionFormat.SINGLE_SELECT,
             options=["Standard", "Enterprise"],
         )
-        self.form = Form("f1", questions=[self.q_dept, self.q_plan])
+        self.q_weight = Question("q3", "What weight (lbs)?", QuestionFormat.SHORT_ANSWER)
+        self.form = Form("f1", questions=[self.q_dept, self.q_plan, self.q_weight])
 
     def test_get_question_utility(self):
         q = get_form_question(self.form, "q1")
@@ -32,6 +33,22 @@ class TestProcurementForm(unittest.TestCase):
         self.assertTrue(evaluate_condition(c_equal))
         self.assertFalse(evaluate_condition(c_unequal))
         self.assertTrue(evaluate_condition(c_not_equal))
+
+    def test_evaluate_logical_condition(self):
+        self.form.submit_answer(Answer("a1", "q1", "Engineering"))
+        self.form.submit_answer(Answer("a2", "q2", "Standard"))
+        c1 = Condition("c1", "q1", ConditionOperator.EQUAL, "Engineering", self.form)
+        c2 = Condition("c2", "q2", ConditionOperator.EQUAL, "Standard", self.form)
+
+        lc = LogicalCondition("lc1", c1, c2, LogicalOperator.AND)
+        self.assertTrue(evaluate_logical_condition(lc))
+        # (a1 == "Engineering") AND (a2 == "Standard")
+
+    def test_numeric_operator(self):
+        self.form.submit_answer(Answer("a1", "q3", 10))
+        c_lt = Condition("c1", "q3", ConditionOperator.LT, 20, self.form)
+
+        self.assertTrue(evaluate_condition(c_lt))
 
     def test_filter_conditions_met(self):
         self.form.submit_answer(Answer("a1", "q1", "Engineering"))
