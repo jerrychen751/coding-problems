@@ -26,3 +26,4 @@ install_manifest.txt
 
 # Hand-written Makefiles in the ai-assisted exercises
 !ai-assisted-repo/**/Makefile
+!lld/implementations/procurement_form/Makefile
