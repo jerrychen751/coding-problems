@@ -17,6 +17,7 @@ class Solution:
                 while l < r:
                     if s[l] != s[r]:
                         is_palindrome = False
+                        break
                     l += 1
                     r -= 1
                 if is_palindrome:
