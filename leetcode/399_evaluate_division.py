@@ -1,7 +1,7 @@
 from collections import defaultdict, deque
 from typing import List
 
-class Solution:
+class Solution1:
     def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:
         '''
         equations contains pairs of variables; equations + values forms sets of division
@@ -51,3 +51,68 @@ class Solution:
                 res.append(-1.0)
         
         return res
+
+
+class UnionFind:
+    def __init__(self) -> None:
+        self.root = {}
+        self.size = {}
+        self.values = {} # variable -> multiplier on parent; variable = self.values[variable] * self.values[self.root[variable]]
+    
+    # Return root/id of component which node belongs to
+    # Also update root for path compression + express value in terms of root (base of component)
+    def find(self, node: str) -> tuple[str, float]:
+        if node not in self.root:
+            self.root[node] = node
+            self.size[node] = 1
+            self.values[node] = 1
+        if self.root[node] != node:
+            self.root[node], mult = self.find(self.root[node])
+            self.values[node] *= mult
+        return self.root[node], self.values[node]
+    
+    # Modify state so that two components are joined, and update values based on condition
+    # Return whether a union was performed or not
+    # Condition: node1 / node2 = val
+    # Invariant: node properly maintains multiplier to its root/parent
+    def union(self, node1: str, node2: str, val: float) -> bool:
+        r1, n1_val = self.find(node1)
+        r2, n2_val = self.find(node2)
+        if r1 == r2:
+            return False
+
+        # Guarantee that r2 is merging into r1
+        if self.size[r1] < self.size[r2]:
+            r1, r2 = r2, r1
+            n1_val, n2_val = n2_val, n1_val
+            val = 1 / val
+        
+        self.root[r2] = r1
+        self.size[r1] += self.size[r2]
+        del self.size[r2]
+        self.values[r2] *= n1_val / (n2_val * val) # express r2 w.r.t. r1
+        return True
+
+class Solution2:
+    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:
+        uf = UnionFind()
+        for eq, val in zip(equations, values):
+            u, v = eq
+            uf.union(u, v, val)
+        
+        res = []
+        for u, v in queries:
+            if u not in uf.root or v not in uf.root:
+                res.append(-1.0)
+                continue
+            u_root, u_val = uf.find(u)
+            v_root, v_val = uf.find(v)
+            if u_root == v_root:
+                res.append(u_val / v_val)
+            else:
+                res.append(-1.0)
+        
+        return res
+
+    # Followup: Contradictions and detecting? If alr in same component and provided values don't match currently tracked values for roots.
+    # n1_val / n2_val == val?
