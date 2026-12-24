@@ -57,7 +57,7 @@ class UnionFind:
     def __init__(self) -> None:
         self.root = {}
         self.size = {}
-        self.values = {} # variable -> multiplier on parent; variable = self.values[variable] * self.values[self.root[variable]]
+        self.values = {} # variable -> multiplier on parent; variable = self.values[variable] * self.root[variable]
     
     # Return root/id of component which node belongs to
     # Also update root for path compression + express value in terms of root (base of component)
@@ -115,4 +115,4 @@ class Solution2:
         return res
 
     # Followup: Contradictions and detecting? If alr in same component and provided values don't match currently tracked values for roots.
-    # n1_val / n2_val == val?
+    # r1 == r2 and not math.isclose(n1_val / n2_val, val)
