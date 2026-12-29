@@ -83,47 +83,53 @@ This repository contains resources to learn Low Level Design (LLD) / Object Orie
 <img src="images/interview_template.png" width="350" height="250">
 
 ## 💻 Low Level Design Interview Problems
+### Systems Components Practice Bank
+- [Systems Components Practice Bank](systems_components/README.md) (40-component roadmap, 20 starter exercises with tests)
+
 ### Easy Problems
 
-- [Design Parking Lot](problems/parking_lot.md)
-- [Design Stack Overflow](problems/stack_overflow.md)
-- [Design a Vending Machine](problems/vending_machine.md)
-- [Design Logging Framework](problems/logging_framework.md)
-- [Design Traffic Signal Control System](problems/traffic_signal.md)
-- [Design Coffee Vending Machine](problems/coffee_vending_machine.md)
-- [Design a Task Management System](problems/task_management_system.md)
+- [Design Parking Lot](parking_lot.py)
+- [Design Stack Overflow](stack_overflow.py)
+- [Design a Vending Machine](vending_machine.py)
+- [Design Logging Framework](logging_framework.py)
+- [Design Traffic Signal Control System](traffic_signal.py)
+- [Design Coffee Vending Machine](coffee_vending_machine.py)
+- [Design a Task Management System](task_management_system.py)
 
 ### Medium Problems
 
-- [Design ATM](problems/atm.md)
-- [Design LinkedIn](problems/linkedin.md)
-- [Design LRU Cache](problems/lru_cache.md)
-- [Design Tic Tac Toe Game](problems/tic_tac_toe.md)
-- [Design Pub Sub System](problems/pub_sub_system.md)
-- [Design an Elevator System](problems/elevator_system.md)
-- [Design Car Rental System](problems/car_rental_system.md)
-- [Design an Online Auction System](problems/online_auction_system.md)
-- [Design Hotel Management System](problems/hotel_management_system.md)
-- [Design a Digital Wallet Service](problems/digital_wallet_service.md)
-- [Design Airline Management System](problems/airline_management_system.md)
-- [Design a Library Management System](problems/library_management_system.md)
-- [Design a Social Network like Facebook](problems/social_networking_service.md)
-- [Design Restaurant Management System](problems/restaurant_management_system.md)
-- [Design a Concert Ticket Booking System](problems/concert_ticket_booking_system.md)
+- [Design ATM](atm.py)
+- [Design LinkedIn](linkedin.py)
+- [Design LRU Cache](systems_components/exercises/lru_cache.py)
+- [Design Tic Tac Toe Game](tic_tac_toe.py)
+- [Design Pub Sub System](systems_components/exercises/pub_sub_broker.py)
+- [Design an Elevator System](elevator_system.py)
+- [Design Car Rental System](car_rental_system.py)
+- [Design an Online Auction System](online_auction_system.py)
+- [Design Hotel Management System](hotel_management_system.py)
+- [Design a Digital Wallet Service](digital_wallet_service.py)
+- [Design Airline Management System](airline_management_system.py)
+- [Design a Library Management System](library_management_system.py)
+- [Design a Social Network like Facebook](social_networking_service.py)
+- [Design Restaurant Management System](restaurant_management_system.py)
+- [Design a Concert Ticket Booking System](concert_ticket_booking_system.py)
+- [Design an Expense-Sharing System](expense_system.py)
+- [Design a Session Load Balancer](session_load_balancer.py)
+- [Design a Procurement Form System](procurement_form/README.md)
 
 ### Hard Problems
 
-- [Design CricInfo](problems/cricinfo.md)
-- [Design Splitwise](problems/splitwise.md)
-- [Design Chess Game](problems/chess_game.md)
-- [Design a Snake and Ladder game](problems/snake_and_ladder.md)
-- [Design Ride-Sharing Service like Uber](problems/ride_sharing_service.md)
-- [Design Course Registration System](problems/course_registration_system.md)
-- [Design Movie Ticket Booking System](problems/movie_ticket_booking_system.md)
-- [Design Online Shopping System like Amazon](problems/online_shopping_service.md)
-- [Design Online Stock Brokerage System](problems/online_stock_brokerage_system.md)
-- [Design Music Streaming Service like Spotify](problems/music_streaming_service.md)
-- [Design Online Food Delivery Service like Swiggy](problems/food_delivery_service.md)
+- [Design CricInfo](cricinfo.py)
+- [Design Splitwise](splitwise.py)
+- [Design Chess Game](chess_game.py)
+- [Design a Snake and Ladder game](snake_and_ladder.py)
+- [Design Ride-Sharing Service like Uber](ride_sharing_service.py)
+- [Design Course Registration System](course_registration_system.py)
+- [Design Movie Ticket Booking System](movie_ticket_booking_system.py)
+- [Design Online Shopping System like Amazon](online_shopping_service.py)
+- [Design Online Stock Brokerage System](online_stock_brokerage_system.py)
+- [Design Music Streaming Service like Spotify](music_streaming_service.py)
+- [Design Online Food Delivery Service like Swiggy](food_delivery_service.py)
 
 ## ⏱️ Concurrency and Multi-threading Problems
 
