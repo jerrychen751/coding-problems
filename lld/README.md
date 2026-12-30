@@ -82,53 +82,56 @@ Practice problems, systems components, design patterns, and OOP references for l
 5. Exception Handling
 
 ## 💻 Low Level Design Interview Problems
+
+Unfinished single-file starters carry a `todo_` prefix; remove `todo_` once implemented.
+
 ### Systems Components Practice Bank
 - [Systems Components Practice Bank](systems_components/README.md) (40-component roadmap, 20 starter exercises with tests)
 
 ### Easy Problems
 
 - [Design Parking Lot](parking_lot.py)
-- [Design Stack Overflow](stack_overflow.py)
-- [Design a Vending Machine](vending_machine.py)
-- [Design Logging Framework](logging_framework.py)
-- [Design Traffic Signal Control System](traffic_signal.py)
-- [Design Coffee Vending Machine](coffee_vending_machine.py)
-- [Design a Task Management System](task_management_system.py)
+- [Design Stack Overflow](todo_stack_overflow.py)
+- [Design a Vending Machine](todo_vending_machine.py)
+- [Design Logging Framework](todo_logging_framework.py)
+- [Design Traffic Signal Control System](todo_traffic_signal.py)
+- [Design Coffee Vending Machine](todo_coffee_vending_machine.py)
+- [Design a Task Management System](todo_task_manager.py)
 
 ### Medium Problems
 
-- [Design ATM](atm.py)
-- [Design LinkedIn](linkedin.py)
-- [Design LRU Cache](systems_components/exercises/lru_cache.py)
-- [Design Tic Tac Toe Game](tic_tac_toe.py)
-- [Design Pub Sub System](systems_components/exercises/pub_sub_broker.py)
+- [Design ATM](todo_atm.py)
+- [Design LinkedIn](todo_professional_network.py)
+- [Design LRU Cache](systems_components/exercises/todo_lru_cache.py)
+- [Design Tic Tac Toe Game](todo_tic_tac_toe.py)
+- [Design Pub Sub System](systems_components/exercises/todo_pub_sub_broker.py)
 - [Design an Elevator System](elevator_system.py)
-- [Design Car Rental System](car_rental_system.py)
-- [Design an Online Auction System](online_auction_system.py)
-- [Design Hotel Management System](hotel_management_system.py)
-- [Design a Digital Wallet Service](digital_wallet_service.py)
-- [Design Airline Management System](airline_management_system.py)
-- [Design a Library Management System](library_management_system.py)
-- [Design a Social Network like Facebook](social_networking_service.py)
-- [Design Restaurant Management System](restaurant_management_system.py)
-- [Design a Concert Ticket Booking System](concert_ticket_booking_system.py)
-- [Design an Expense-Sharing System](expense_system.py)
+- [Design Car Rental System](todo_car_rental.py)
+- [Design an Online Auction System](todo_auction.py)
+- [Design Hotel Management System](todo_hotel_management.py)
+- [Design a Digital Wallet Service](todo_digital_wallet.py)
+- [Design Airline Management System](todo_airline_management.py)
+- [Design a Library Management System](todo_library_management.py)
+- [Design a Social Network like Facebook](todo_social_network.py)
+- [Design Restaurant Management System](todo_restaurant_management.py)
+- [Design a Concert Ticket Booking System](todo_concert_booking.py)
+- [Design an Expense-Sharing System](expense_sharing.py)
 - [Design a Session Load Balancer](session_load_balancer.py)
 - [Design a Procurement Form System](procurement_form/README.md)
 
 ### Hard Problems
 
-- [Design CricInfo](cricinfo.py)
-- [Design Splitwise](splitwise.py)
-- [Design Chess Game](chess_game.py)
-- [Design a Snake and Ladder game](snake_and_ladder.py)
-- [Design Ride-Sharing Service like Uber](ride_sharing_service.py)
-- [Design Course Registration System](course_registration_system.py)
-- [Design Movie Ticket Booking System](movie_ticket_booking_system.py)
-- [Design Online Shopping System like Amazon](online_shopping_service.py)
-- [Design Online Stock Brokerage System](online_stock_brokerage_system.py)
-- [Design Music Streaming Service like Spotify](music_streaming_service.py)
-- [Design Online Food Delivery Service like Swiggy](food_delivery_service.py)
+- [Design a Cricket Information System](todo_cricket_info.py)
+- [Design Splitwise](todo_splitwise.py)
+- [Design Chess Game](todo_chess.py)
+- [Design a Snake and Ladder game](todo_snake_and_ladder.py)
+- [Design Ride-Sharing Service like Uber](todo_ride_sharing.py)
+- [Design Course Registration System](todo_course_registration.py)
+- [Design Movie Ticket Booking System](todo_movie_booking.py)
+- [Design Online Shopping System like Amazon](todo_ecommerce_store.py)
+- [Design Online Stock Brokerage System](todo_stock_brokerage.py)
+- [Design Music Streaming Service like Spotify](todo_music_streaming.py)
+- [Design Online Food Delivery Service like Swiggy](todo_food_delivery.py)
 
 ## ⏱️ Concurrency and Multi-threading Problems
 
