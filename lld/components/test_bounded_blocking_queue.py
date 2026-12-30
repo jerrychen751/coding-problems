@@ -3,20 +3,36 @@ from __future__ import annotations
 import threading
 import unittest
 
-try:
-    from lld.systems_components.exercises.bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
-        BoundedBlockingQueue,
-        QueueClosedError,
-        QueueTimeoutError,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.bounded_blocking_queue":
-        raise
-    from lld.systems_components.exercises.todo_bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
-        BoundedBlockingQueue,
-        QueueClosedError,
-        QueueTimeoutError,
-    )
+if __package__:
+    try:
+        from .bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
+            BoundedBlockingQueue,
+            QueueClosedError,
+            QueueTimeoutError,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.bounded_blocking_queue":
+            raise
+        from .todo_bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
+            BoundedBlockingQueue,
+            QueueClosedError,
+            QueueTimeoutError,
+        )
+else:
+    try:
+        from bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
+            BoundedBlockingQueue,
+            QueueClosedError,
+            QueueTimeoutError,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "bounded_blocking_queue":
+            raise
+        from todo_bounded_blocking_queue import (  # pyright: ignore[reportMissingImports]
+            BoundedBlockingQueue,
+            QueueClosedError,
+            QueueTimeoutError,
+        )
 
 
 class TestBoundedBlockingQueue(unittest.TestCase):

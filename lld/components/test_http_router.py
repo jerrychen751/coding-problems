@@ -2,12 +2,20 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.http_router":
-        raise
-    from lld.systems_components.exercises.todo_http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
+if __package__:
+    try:
+        from .http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.http_router":
+            raise
+        from .todo_http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
+else:
+    try:
+        from http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != "http_router":
+            raise
+        from todo_http_router import HttpRouter, RouteMatch  # pyright: ignore[reportMissingImports]
 
 
 class TestHttpRouter(unittest.TestCase):

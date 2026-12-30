@@ -2,18 +2,32 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
-        DelayedTaskScheduler,
-        ScheduledTask,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.delayed_task_scheduler":
-        raise
-    from lld.systems_components.exercises.todo_delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
-        DelayedTaskScheduler,
-        ScheduledTask,
-    )
+if __package__:
+    try:
+        from .delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
+            DelayedTaskScheduler,
+            ScheduledTask,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.delayed_task_scheduler":
+            raise
+        from .todo_delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
+            DelayedTaskScheduler,
+            ScheduledTask,
+        )
+else:
+    try:
+        from delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
+            DelayedTaskScheduler,
+            ScheduledTask,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "delayed_task_scheduler":
+            raise
+        from todo_delayed_task_scheduler import (  # pyright: ignore[reportMissingImports]
+            DelayedTaskScheduler,
+            ScheduledTask,
+        )
 
 
 class FakeClock:

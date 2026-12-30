@@ -2,20 +2,36 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.pub_sub_broker import (  # pyright: ignore[reportMissingImports]
-        Message,
-        PubSubBroker,
-        PublishResult,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.pub_sub_broker":
-        raise
-    from lld.systems_components.exercises.todo_pub_sub_broker import (  # pyright: ignore[reportMissingImports]
-        Message,
-        PubSubBroker,
-        PublishResult,
-    )
+if __package__:
+    try:
+        from .pub_sub_broker import (  # pyright: ignore[reportMissingImports]
+            Message,
+            PubSubBroker,
+            PublishResult,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.pub_sub_broker":
+            raise
+        from .todo_pub_sub_broker import (  # pyright: ignore[reportMissingImports]
+            Message,
+            PubSubBroker,
+            PublishResult,
+        )
+else:
+    try:
+        from pub_sub_broker import (  # pyright: ignore[reportMissingImports]
+            Message,
+            PubSubBroker,
+            PublishResult,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "pub_sub_broker":
+            raise
+        from todo_pub_sub_broker import (  # pyright: ignore[reportMissingImports]
+            Message,
+            PubSubBroker,
+            PublishResult,
+        )
 
 
 class TestPubSubBroker(unittest.TestCase):

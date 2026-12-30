@@ -4,12 +4,20 @@ from pathlib import Path
 import tempfile
 import unittest
 
-try:
-    from lld.systems_components.exercises.wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.wal_kv_store":
-        raise
-    from lld.systems_components.exercises.todo_wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
+if __package__:
+    try:
+        from .wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.wal_kv_store":
+            raise
+        from .todo_wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
+else:
+    try:
+        from wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != "wal_kv_store":
+            raise
+        from todo_wal_kv_store import WALKeyValueStore  # pyright: ignore[reportMissingImports]
 
 
 class TestWALKeyValueStore(unittest.TestCase):

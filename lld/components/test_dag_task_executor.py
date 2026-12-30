@@ -3,20 +3,36 @@ from __future__ import annotations
 import threading
 import unittest
 
-try:
-    from lld.systems_components.exercises.dag_task_executor import (  # pyright: ignore[reportMissingImports]
-        CycleError,
-        DAGTaskExecutor,
-        TaskExecutionError,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.dag_task_executor":
-        raise
-    from lld.systems_components.exercises.todo_dag_task_executor import (  # pyright: ignore[reportMissingImports]
-        CycleError,
-        DAGTaskExecutor,
-        TaskExecutionError,
-    )
+if __package__:
+    try:
+        from .dag_task_executor import (  # pyright: ignore[reportMissingImports]
+            CycleError,
+            DAGTaskExecutor,
+            TaskExecutionError,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.dag_task_executor":
+            raise
+        from .todo_dag_task_executor import (  # pyright: ignore[reportMissingImports]
+            CycleError,
+            DAGTaskExecutor,
+            TaskExecutionError,
+        )
+else:
+    try:
+        from dag_task_executor import (  # pyright: ignore[reportMissingImports]
+            CycleError,
+            DAGTaskExecutor,
+            TaskExecutionError,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "dag_task_executor":
+            raise
+        from todo_dag_task_executor import (  # pyright: ignore[reportMissingImports]
+            CycleError,
+            DAGTaskExecutor,
+            TaskExecutionError,
+        )
 
 
 class TestDAGTaskExecutor(unittest.TestCase):

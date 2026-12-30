@@ -2,12 +2,20 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.lru_cache":
-        raise
-    from lld.systems_components.exercises.todo_lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
+if __package__:
+    try:
+        from .lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.lru_cache":
+            raise
+        from .todo_lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
+else:
+    try:
+        from lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != "lru_cache":
+            raise
+        from todo_lru_cache import CacheStats, LRUCache  # pyright: ignore[reportMissingImports]
 
 
 class TestLRUCache(unittest.TestCase):

@@ -3,12 +3,20 @@ from __future__ import annotations
 from collections import Counter
 import unittest
 
-try:
-    from lld.systems_components.exercises.consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.consistent_hash_ring":
-        raise
-    from lld.systems_components.exercises.todo_consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
+if __package__:
+    try:
+        from .consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.consistent_hash_ring":
+            raise
+        from .todo_consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
+else:
+    try:
+        from consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != "consistent_hash_ring":
+            raise
+        from todo_consistent_hash_ring import ConsistentHashRing  # pyright: ignore[reportMissingImports]
 
 
 class TestConsistentHashRing(unittest.TestCase):

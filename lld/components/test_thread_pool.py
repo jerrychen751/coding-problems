@@ -3,20 +3,36 @@ from __future__ import annotations
 import threading
 import unittest
 
-try:
-    from lld.systems_components.exercises.thread_pool import (  # pyright: ignore[reportMissingImports]
-        FutureTimeoutError,
-        PoolShutdownError,
-        ThreadPool,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.thread_pool":
-        raise
-    from lld.systems_components.exercises.todo_thread_pool import (  # pyright: ignore[reportMissingImports]
-        FutureTimeoutError,
-        PoolShutdownError,
-        ThreadPool,
-    )
+if __package__:
+    try:
+        from .thread_pool import (  # pyright: ignore[reportMissingImports]
+            FutureTimeoutError,
+            PoolShutdownError,
+            ThreadPool,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.thread_pool":
+            raise
+        from .todo_thread_pool import (  # pyright: ignore[reportMissingImports]
+            FutureTimeoutError,
+            PoolShutdownError,
+            ThreadPool,
+        )
+else:
+    try:
+        from thread_pool import (  # pyright: ignore[reportMissingImports]
+            FutureTimeoutError,
+            PoolShutdownError,
+            ThreadPool,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "thread_pool":
+            raise
+        from todo_thread_pool import (  # pyright: ignore[reportMissingImports]
+            FutureTimeoutError,
+            PoolShutdownError,
+            ThreadPool,
+        )
 
 
 class TestThreadPool(unittest.TestCase):

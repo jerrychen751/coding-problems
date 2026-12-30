@@ -2,18 +2,32 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.visibility_task_queue import (  # pyright: ignore[reportMissingImports]
-        DeadLetterMessage,
-        VisibilityTaskQueue,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.visibility_task_queue":
-        raise
-    from lld.systems_components.exercises.todo_visibility_task_queue import (  # pyright: ignore[reportMissingImports]
-        DeadLetterMessage,
-        VisibilityTaskQueue,
-    )
+if __package__:
+    try:
+        from .visibility_task_queue import (  # pyright: ignore[reportMissingImports]
+            DeadLetterMessage,
+            VisibilityTaskQueue,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.visibility_task_queue":
+            raise
+        from .todo_visibility_task_queue import (  # pyright: ignore[reportMissingImports]
+            DeadLetterMessage,
+            VisibilityTaskQueue,
+        )
+else:
+    try:
+        from visibility_task_queue import (  # pyright: ignore[reportMissingImports]
+            DeadLetterMessage,
+            VisibilityTaskQueue,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "visibility_task_queue":
+            raise
+        from todo_visibility_task_queue import (  # pyright: ignore[reportMissingImports]
+            DeadLetterMessage,
+            VisibilityTaskQueue,
+        )
 
 
 class FakeClock:

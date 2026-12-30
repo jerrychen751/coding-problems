@@ -2,22 +2,40 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.idempotency_store import (  # pyright: ignore[reportMissingImports]
-        IdempotencyConflictError,
-        IdempotencyStatus,
-        IdempotencyStore,
-        StartOutcome,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.idempotency_store":
-        raise
-    from lld.systems_components.exercises.todo_idempotency_store import (  # pyright: ignore[reportMissingImports]
-        IdempotencyConflictError,
-        IdempotencyStatus,
-        IdempotencyStore,
-        StartOutcome,
-    )
+if __package__:
+    try:
+        from .idempotency_store import (  # pyright: ignore[reportMissingImports]
+            IdempotencyConflictError,
+            IdempotencyStatus,
+            IdempotencyStore,
+            StartOutcome,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.idempotency_store":
+            raise
+        from .todo_idempotency_store import (  # pyright: ignore[reportMissingImports]
+            IdempotencyConflictError,
+            IdempotencyStatus,
+            IdempotencyStore,
+            StartOutcome,
+        )
+else:
+    try:
+        from idempotency_store import (  # pyright: ignore[reportMissingImports]
+            IdempotencyConflictError,
+            IdempotencyStatus,
+            IdempotencyStore,
+            StartOutcome,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "idempotency_store":
+            raise
+        from todo_idempotency_store import (  # pyright: ignore[reportMissingImports]
+            IdempotencyConflictError,
+            IdempotencyStatus,
+            IdempotencyStore,
+            StartOutcome,
+        )
 
 
 class FakeClock:

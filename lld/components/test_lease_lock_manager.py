@@ -2,18 +2,32 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.lease_lock_manager import (  # pyright: ignore[reportMissingImports]
-        Lease,
-        LeaseLockManager,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.lease_lock_manager":
-        raise
-    from lld.systems_components.exercises.todo_lease_lock_manager import (  # pyright: ignore[reportMissingImports]
-        Lease,
-        LeaseLockManager,
-    )
+if __package__:
+    try:
+        from .lease_lock_manager import (  # pyright: ignore[reportMissingImports]
+            Lease,
+            LeaseLockManager,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.lease_lock_manager":
+            raise
+        from .todo_lease_lock_manager import (  # pyright: ignore[reportMissingImports]
+            Lease,
+            LeaseLockManager,
+        )
+else:
+    try:
+        from lease_lock_manager import (  # pyright: ignore[reportMissingImports]
+            Lease,
+            LeaseLockManager,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "lease_lock_manager":
+            raise
+        from todo_lease_lock_manager import (  # pyright: ignore[reportMissingImports]
+            Lease,
+            LeaseLockManager,
+        )
 
 
 class FakeClock:

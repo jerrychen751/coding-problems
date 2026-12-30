@@ -3,20 +3,36 @@ from __future__ import annotations
 from collections import Counter
 import unittest
 
-try:
-    from lld.systems_components.exercises.load_balancer import (  # pyright: ignore[reportMissingImports]
-        BackendStats,
-        BalancingStrategy,
-        LoadBalancer,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.load_balancer":
-        raise
-    from lld.systems_components.exercises.todo_load_balancer import (  # pyright: ignore[reportMissingImports]
-        BackendStats,
-        BalancingStrategy,
-        LoadBalancer,
-    )
+if __package__:
+    try:
+        from .load_balancer import (  # pyright: ignore[reportMissingImports]
+            BackendStats,
+            BalancingStrategy,
+            LoadBalancer,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.load_balancer":
+            raise
+        from .todo_load_balancer import (  # pyright: ignore[reportMissingImports]
+            BackendStats,
+            BalancingStrategy,
+            LoadBalancer,
+        )
+else:
+    try:
+        from load_balancer import (  # pyright: ignore[reportMissingImports]
+            BackendStats,
+            BalancingStrategy,
+            LoadBalancer,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "load_balancer":
+            raise
+        from todo_load_balancer import (  # pyright: ignore[reportMissingImports]
+            BackendStats,
+            BalancingStrategy,
+            LoadBalancer,
+        )
 
 
 class TestLoadBalancer(unittest.TestCase):

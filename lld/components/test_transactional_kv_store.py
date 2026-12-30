@@ -2,18 +2,32 @@ from __future__ import annotations
 
 import unittest
 
-try:
-    from lld.systems_components.exercises.transactional_kv_store import (  # pyright: ignore[reportMissingImports]
-        NoActiveTransactionError,
-        TransactionalKVStore,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.transactional_kv_store":
-        raise
-    from lld.systems_components.exercises.todo_transactional_kv_store import (  # pyright: ignore[reportMissingImports]
-        NoActiveTransactionError,
-        TransactionalKVStore,
-    )
+if __package__:
+    try:
+        from .transactional_kv_store import (  # pyright: ignore[reportMissingImports]
+            NoActiveTransactionError,
+            TransactionalKVStore,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.transactional_kv_store":
+            raise
+        from .todo_transactional_kv_store import (  # pyright: ignore[reportMissingImports]
+            NoActiveTransactionError,
+            TransactionalKVStore,
+        )
+else:
+    try:
+        from transactional_kv_store import (  # pyright: ignore[reportMissingImports]
+            NoActiveTransactionError,
+            TransactionalKVStore,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name != "transactional_kv_store":
+            raise
+        from todo_transactional_kv_store import (  # pyright: ignore[reportMissingImports]
+            NoActiveTransactionError,
+            TransactionalKVStore,
+        )
 
 
 class TestTransactionalKVStore(unittest.TestCase):

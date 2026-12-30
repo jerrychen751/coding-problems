@@ -57,12 +57,16 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 def load_suite(slugs: list[str]) -> unittest.TestSuite:
     loader = unittest.TestLoader()
     if not slugs:
-        tests_dir = Path(__file__).resolve().parent / "tests"
-        return loader.discover(start_dir=str(tests_dir), pattern="test_*.py")
+        tests_dir = Path(__file__).resolve().parent
+        return loader.discover(
+            start_dir=str(tests_dir),
+            pattern="test_*.py",
+            top_level_dir=str(Path(__file__).resolve().parents[2]),
+        )
 
     suite = unittest.TestSuite()
     for slug in slugs:
-        module_name = f"lld.systems_components.tests.test_{slug}"
+        module_name = f"lld.components.test_{slug}"
         suite.addTests(loader.loadTestsFromName(module_name))
     return suite
 

@@ -3,12 +3,20 @@ from __future__ import annotations
 import math
 import unittest
 
-try:
-    from lld.systems_components.exercises.inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
-except ModuleNotFoundError as exc:
-    if exc.name != "lld.systems_components.exercises.inverted_index":
-        raise
-    from lld.systems_components.exercises.todo_inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
+if __package__:
+    try:
+        from .inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != f"{__package__}.inverted_index":
+            raise
+        from .todo_inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
+else:
+    try:
+        from inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
+    except ModuleNotFoundError as exc:
+        if exc.name != "inverted_index":
+            raise
+        from todo_inverted_index import InvertedIndex  # pyright: ignore[reportMissingImports]
 
 
 class TestInvertedIndex(unittest.TestCase):
