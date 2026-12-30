@@ -1,6 +1,6 @@
 # Design Patterns in Python
 
-This directory contains Python implementations of various design patterns, following the same examples and structure as the Java implementations.
+This directory contains Python implementations of various design patterns.
 
 ## Implemented Patterns
 
@@ -59,7 +59,6 @@ python -m design_patterns.python.strategy.ecommerce_app_demo
 
 ## Key Features
 
-- **Same Examples**: Uses identical examples as Java implementations for consistency
 - **Pythonic Code**: Follows Python conventions and best practices
 - **Type Hints**: Includes type annotations for better code clarity
 - **Separate Files**: Each class is in its own file for better organization
@@ -86,13 +85,3 @@ pattern_name/
 - **Single Responsibility**: Each class has one reason to change
 - **Composition over Inheritance**: Favor object composition
 - **Encapsulation**: Hide implementation details behind interfaces
-
-## Contributing
-
-When adding new patterns or modifying existing ones:
-1. Follow the existing file structure and naming conventions
-2. Include comprehensive type hints
-3. Add detailed docstrings
-4. Create meaningful demo examples
-5. Maintain consistency with Java implementations
-6. Include README documentation for each pattern

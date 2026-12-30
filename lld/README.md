@@ -1,11 +1,6 @@
-<p align="center">
-  <img src="images/lld_repo_logo.png" width="350" height="200">
-</p>
-<p align="center">
-  <a href="https://blog.algomaster.io/">Join Free Newsletter</a>
-</p>
+# Low-Level Design (LLD)
 
-This repository contains resources to learn Low Level Design (LLD) / Object Oriented Design (OOD) and prepare for interviews. It covers OOP fundamentals, design patterns, UML, concurrency and commonly asked interview questions.
+Practice problems, systems components, design patterns, and OOP references for low-level and object-oriented design interviews.
 
 ## 🏁 Start Here
 - [How to Learn LLD](https://algomaster.io/learn/lld/how-to-learn-lld)
@@ -80,7 +75,11 @@ This repository contains resources to learn Low Level Design (LLD) / Object Orie
 - [Reader-Writer Pattern](https://algomaster.io/learn/concurrency-interview/reader-writer-pattern)
 
 ## ✅ [How to Answer a LLD Interview Problem](https://blog.algomaster.io/p/how-to-answer-a-lld-interview-problem)
-<img src="images/interview_template.png" width="350" height="250">
+1. Clarify Requirements
+2. Identify Entities
+3. Class Design
+4. Implementation
+5. Exception Handling
 
 ## 💻 Low Level Design Interview Problems
 ### Systems Components Practice Bank
@@ -142,36 +141,3 @@ This repository contains resources to learn Low Level Design (LLD) / Object Orie
 - [Design Thread-Safe Blocking Queue](https://algomaster.io/learn/concurrency-interview/design-thread-safe-blocking-queue)
 - [Design Concurrent Bloom Filter](https://algomaster.io/learn/concurrency-interview/design-concurrent-bloom-filter)
 - [Multi-threaded Merge Sort](https://algomaster.io/learn/concurrency-interview/multi-threaded-merge-sort)
-
-## 📇 Courses
-- [Master LLD Interviews - AlgoMaster.io](https://algomaster.io/learn/lld/course-introduction)
-- [Master Concurrency Interviews - AlgoMaster.io](https://algomaster.io/learn/concurrency-interview)
-
-## 📚 Books
-- [Head First Design Patterns](https://www.amazon.in/dp/9385889753)
-- [Clean Code](https://www.amazon.in/dp/B001GSTOAM)
-- [Refactoring: Improving the Design of Existing Code](https://www.amazon.in/dp/0134757599)
-
-## 📩 Newsletter
-- [AlgoMaster Newsletter](https://blog.algomaster.io/)
-
-## Additional resources
-- [Coursera - Object-Oriented Design](https://www.coursera.org/learn/object-oriented-design)
-- [Coursera - Design Patterns](https://www.coursera.org/learn/design-patterns)
-- [Github - Awesome Design Patterns](https://github.com/DovAmir/awesome-design-patterns)
-
-## 🤝 Contributing
-Contributions are welcome! If you'd like to add a new problem, improve existing content, or fix errors:
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Commit your changes: `git commit -m 'Add some feature'`
-4. Push to the branch: `git push origin feature/your-feature-name`
-5. Submit a pull request
-
-Please make sure to update Readme files and documentation as appropriate.
-
----
-
-<p align="center">
-  <i>If you find this resource helpful, please give it a star and share it with others!</i>
-</p>
