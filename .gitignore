@@ -27,3 +27,13 @@ install_manifest.txt
 # Hand-written Makefiles in the ai-assisted exercises
 !ai-assisted-repo/**/Makefile
 !lld/procurement_form/Makefile
+
+# Python, IDE, and exercise artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.idea/
+*.class
+ai-assisted-repo/**/bin/
+ai-assisted-repo/**/test_runner
