@@ -2,11 +2,20 @@ from __future__ import annotations
 
 import unittest
 
-from lld.systems_components.exercises.circuit_breaker import (
-    CircuitBreaker,
-    CircuitOpenError,
-    CircuitState,
-)
+try:
+    from lld.systems_components.exercises.circuit_breaker import (  # pyright: ignore[reportMissingImports]
+        CircuitBreaker,
+        CircuitOpenError,
+        CircuitState,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.circuit_breaker":
+        raise
+    from lld.systems_components.exercises.todo_circuit_breaker import (  # pyright: ignore[reportMissingImports]
+        CircuitBreaker,
+        CircuitOpenError,
+        CircuitState,
+    )
 
 
 class FakeClock:

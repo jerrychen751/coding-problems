@@ -6,8 +6,8 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 ## Quick Start
 
-- Pick a starter exercise under `exercises/<slug>.py` and read the specification at the top of the file.
-- Implement the public classes and methods without changing the public signatures.
+- Pick a starter exercise under `exercises/todo_<slug>.py` and read the specification at the top of the file.
+- Implement the public classes and methods without changing the public signatures, then remove the `todo_` prefix once done (the test suites pick up either name).
 - Run the test suite for one exercise from anywhere in the repo:
   - `python3 lld/systems_components/run_tests.py lru_cache`
   - Or run directly with `unittest`: `python3 -m unittest lld/systems_components/tests/test_lru_cache.py -v`
@@ -32,21 +32,21 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **LRU Cache**
   - Tier: Core
-  - Starter: [exercises/lru_cache.py](exercises/lru_cache.py) | [tests/test_lru_cache.py](tests/test_lru_cache.py)
+  - Starter: [exercises/todo_lru_cache.py](exercises/todo_lru_cache.py) | [tests/test_lru_cache.py](tests/test_lru_cache.py)
   - What to build: Fixed-capacity cache supporting O(1) `get`, `peek`, `put`, `delete`, dynamic `resize`, and hit/miss/eviction statistics.
   - Key concepts: O(1) recency tracking, separating read-with-touch (`get`) from non-mutating inspection (`peek`), eviction accounting.
   - Follow-ups: Thread-safe locking or striped locks, byte-weight capacity limit instead of item count, optional eviction callback.
 
 - [ ] **LFU Cache**
   - Tier: Core
-  - Starter: [exercises/lfu_cache.py](exercises/lfu_cache.py) | [tests/test_lfu_cache.py](tests/test_lfu_cache.py)
+  - Starter: [exercises/todo_lfu_cache.py](exercises/todo_lfu_cache.py) | [tests/test_lfu_cache.py](tests/test_lfu_cache.py)
   - What to build: Fixed-capacity cache evicting the least frequently used entry in O(1) time with LRU tie-breaking on equal frequency, plus `delete` and `get_frequency`.
   - Key concepts: Frequency bucket maintenance, minimum-frequency tracking across updates and deletes, O(1) tie-breaking.
   - Follow-ups: Frequency aging/decay (W-TinyLFU style) to avoid stale hot keys dominating forever, thread safety.
 
 - [ ] **TTL Expiring Cache**
   - Tier: Core
-  - Starter: [exercises/ttl_cache.py](exercises/ttl_cache.py) | [tests/test_ttl_cache.py](tests/test_ttl_cache.py)
+  - Starter: [exercises/todo_ttl_cache.py](exercises/todo_ttl_cache.py) | [tests/test_ttl_cache.py](tests/test_ttl_cache.py)
   - What to build: Bounded cache with default and per-entry millisecond TTL, injectable clock, lazy expiration, `purge_expired`, `get_ttl_remaining_ms`, and LRU eviction among live entries.
   - Key concepts: Lazy vs active expiration, keeping capacity pressure from evicting live items when expired items occupy slots, deterministic clock injection.
   - Follow-ups: Sliding TTL (refresh expiry on read), background reaper thread with bounded work per sweep, timing-wheel expiration.
@@ -69,14 +69,14 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Token Bucket Rate Limiter**
   - Tier: Core
-  - Starter: [exercises/token_bucket_rate_limiter.py](exercises/token_bucket_rate_limiter.py) | [tests/test_token_bucket_rate_limiter.py](tests/test_token_bucket_rate_limiter.py)
+  - Starter: [exercises/todo_token_bucket_rate_limiter.py](exercises/todo_token_bucket_rate_limiter.py) | [tests/test_token_bucket_rate_limiter.py](tests/test_token_bucket_rate_limiter.py)
   - What to build: Per-key token bucket supporting continuous refill, burst capacity, weighted token costs, `get_available_tokens`, and `get_retry_after_ms`.
   - Key concepts: Lazy token refill arithmetic without background timers, burst allowance vs steady-state throughput, non-destructive rejection.
   - Follow-ups: Idle key eviction to bound memory, hierarchical limits (per-user plus global), atomic Redis Lua script equivalent.
 
 - [ ] **Sliding Window Rate Limiter**
   - Tier: Core
-  - Starter: [exercises/sliding_window_rate_limiter.py](exercises/sliding_window_rate_limiter.py) | [tests/test_sliding_window_rate_limiter.py](tests/test_sliding_window_rate_limiter.py)
+  - Starter: [exercises/todo_sliding_window_rate_limiter.py](exercises/todo_sliding_window_rate_limiter.py) | [tests/test_sliding_window_rate_limiter.py](tests/test_sliding_window_rate_limiter.py)
   - What to build: Per-key exact sliding window log enforcing at most `requests_max` accepted requests over any rolling `window_ms` interval, with `get_remaining` and `get_retry_after_ms`.
   - Key concepts: Half-open time window boundaries, avoiding fixed-window boundary bursts, pruning expired timestamps.
   - Follow-ups: Approximate sliding window counter in O(1) memory per key, comparing memory and accuracy trade-offs against the exact log.
@@ -99,21 +99,21 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Load Balancer (Weighted Round-Robin, Least Connections, Health Checks)**
   - Tier: Core
-  - Starter: [exercises/load_balancer.py](exercises/load_balancer.py) | [tests/test_load_balancer.py](tests/test_load_balancer.py)
+  - Starter: [exercises/todo_load_balancer.py](exercises/todo_load_balancer.py) | [tests/test_load_balancer.py](tests/test_load_balancer.py)
   - What to build: Backend pool supporting add/remove, health toggling, graceful draining, active connection tracking (`acquire_backend` / `release_backend`), and switchable `WEIGHTED_ROUND_ROBIN` and `LEAST_CONNECTIONS` strategies.
   - Key concepts: Smooth vs classic weighted round-robin, weighted least-connections scoring, graceful drain vs hard removal.
   - Follow-ups: Power-of-two-choices random selection, passive health checks (eject backend after N consecutive errors), slow-start warm-up for newly added backends.
 
 - [ ] **Consistent Hash Ring with Virtual Nodes**
   - Tier: Core
-  - Starter: [exercises/consistent_hash_ring.py](exercises/consistent_hash_ring.py) | [tests/test_consistent_hash_ring.py](tests/test_consistent_hash_ring.py)
+  - Starter: [exercises/todo_consistent_hash_ring.py](exercises/todo_consistent_hash_ring.py) | [tests/test_consistent_hash_ring.py](tests/test_consistent_hash_ring.py)
   - What to build: Deterministic hash ring supporting weighted virtual nodes, `add_node`, `remove_node`, `get_node`, and `get_nodes(key, count)` returning distinct physical replicas.
   - Key concepts: Minimizing key remapping on topology change, virtual nodes for uniform load distribution, replica placement across distinct physical hosts.
   - Follow-ups: Bounded-load consistent hashing (cap max load factor per node), rack/zone-aware replica placement, jump consistent hash comparison.
 
 - [ ] **HTTP / URL Path Router**
   - Tier: Core
-  - Starter: [exercises/http_router.py](exercises/http_router.py) | [tests/test_http_router.py](tests/test_http_router.py)
+  - Starter: [exercises/todo_http_router.py](exercises/todo_http_router.py) | [tests/test_http_router.py](tests/test_http_router.py)
   - What to build: Method-aware path router supporting static segments, `:param` captures, trailing `*wildcard` catch-alls, conflict detection, and deterministic precedence (static > param > wildcard) with backtracking.
   - Key concepts: Prefix/segment tree matching, route ambiguity validation at registration time, backtracking when a static prefix has no deeper match.
   - Follow-ups: Path-compressed radix tree, middleware chains per prefix, regex-constrained parameters, `405 Method Not Allowed` with `Allow` header list.
@@ -136,14 +136,14 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Circuit Breaker**
   - Tier: Core
-  - Starter: [exercises/circuit_breaker.py](exercises/circuit_breaker.py) | [tests/test_circuit_breaker.py](tests/test_circuit_breaker.py)
+  - Starter: [exercises/todo_circuit_breaker.py](exercises/todo_circuit_breaker.py) | [tests/test_circuit_breaker.py](tests/test_circuit_breaker.py)
   - What to build: Closed -> Open -> Half-Open state machine wrapping callables, tripping on consecutive failures, fast-failing with `CircuitOpenError` during cooldown, and probing recovery in `HALF_OPEN`.
   - Key concepts: State-transition invariants, fail-fast protection against cascading failures, deterministic clock-driven state transitions.
   - Follow-ups: Sliding-window failure-rate threshold instead of consecutive count, capped concurrent probes in `HALF_OPEN`, configurable ignored exceptions (e.g., 4xx client errors).
 
 - [ ] **API Idempotency Key Store**
   - Tier: Core
-  - Starter: [exercises/idempotency_store.py](exercises/idempotency_store.py) | [tests/test_idempotency_store.py](tests/test_idempotency_store.py)
+  - Starter: [exercises/todo_idempotency_store.py](exercises/todo_idempotency_store.py) | [tests/test_idempotency_store.py](tests/test_idempotency_store.py)
   - What to build: Stripe-style idempotency tracker distinguishing new requests, in-progress duplicates, completed replays, payload-fingerprint conflicts, explicit failure release for safe retries, and TTL expiry.
   - Key concepts: Exactly-once request semantics over at-least-once networks, state machine (`IN_PROGRESS` -> `COMPLETED` or released on failure), payload mismatch protection.
   - Follow-ups: Thread-safe atomic claim-or-wait for concurrent identical retries, durable backing store integration, recovery of stuck `IN_PROGRESS` leases.
@@ -166,21 +166,21 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **In-Memory Pub/Sub Message Broker**
   - Tier: Core
-  - Starter: [exercises/pub_sub_broker.py](exercises/pub_sub_broker.py) | [tests/test_pub_sub_broker.py](tests/test_pub_sub_broker.py)
+  - Starter: [exercises/todo_pub_sub_broker.py](exercises/todo_pub_sub_broker.py) | [tests/test_pub_sub_broker.py](tests/test_pub_sub_broker.py)
   - What to build: Topic broker supporting dot-separated hierarchies, single-segment `*` and trailing multi-segment `#` wildcards, ordered delivery, callback error isolation, and safe unsubscribe during delivery.
   - Key concepts: Topic pattern matching, fault isolation between independent subscribers, snapshot-safe iteration during callbacks.
   - Follow-ups: Consumer groups (each message delivered to one worker per group), bounded per-subscriber async delivery queues with drop/block overflow policies.
 
 - [ ] **Delayed and Priority Task Scheduler**
   - Tier: Core
-  - Starter: [exercises/delayed_task_scheduler.py](exercises/delayed_task_scheduler.py) | [tests/test_delayed_task_scheduler.py](tests/test_delayed_task_scheduler.py)
+  - Starter: [exercises/todo_delayed_task_scheduler.py](exercises/todo_delayed_task_scheduler.py) | [tests/test_delayed_task_scheduler.py](tests/test_delayed_task_scheduler.py)
   - What to build: Deterministic scheduler supporting one-shot and recurring tasks, priority ordering, cancellation, `poll_due`, and `get_next_run_at_ms`.
   - Key concepts: Priority scheduling ordered by `(run_at_ms, priority, insertion_order)`, handling cancellation cleanly without corrupting size or next-run queries, fixed-delay recurring rescheduling.
   - Follow-ups: Fixed-rate vs fixed-delay recurring modes with catch-up policies, background dispatcher thread waking via `Condition.wait(timeout)`.
 
 - [ ] **Task Queue with Visibility Timeout and Dead-Letter Queue**
   - Tier: Core
-  - Starter: [exercises/visibility_task_queue.py](exercises/visibility_task_queue.py) | [tests/test_visibility_task_queue.py](tests/test_visibility_task_queue.py)
+  - Starter: [exercises/todo_visibility_task_queue.py](exercises/todo_visibility_task_queue.py) | [tests/test_visibility_task_queue.py](tests/test_visibility_task_queue.py)
   - What to build: SQS-style work queue supporting `enqueue`, `lease(visibility_timeout_ms)` with unique lease tokens, `ack`, `nack`, automatic redelivery on lease expiration, and dead-letter routing once `attempts_max` is reached.
   - Key concepts: At-least-once delivery semantics, fencing stale worker acknowledgments via per-lease tokens, poison-pill isolation via dead-letter queues.
   - Follow-ups: `extend_lease` heartbeats for long-running jobs, per-message delivery delay, exponential backoff between retries.
@@ -203,21 +203,21 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Transactional In-Memory KV Store**
   - Tier: Core
-  - Starter: [exercises/transactional_kv_store.py](exercises/transactional_kv_store.py) | [tests/test_transactional_kv_store.py](tests/test_transactional_kv_store.py)
+  - Starter: [exercises/todo_transactional_kv_store.py](exercises/todo_transactional_kv_store.py) | [tests/test_transactional_kv_store.py](tests/test_transactional_kv_store.py)
   - What to build: Key-value store supporting `get`, `set`, `delete`, and arbitrarily nested `begin`, `commit`, and `rollback` transactions with deletion tombstones.
   - Key concepts: Layered overlay state, distinguishing absent keys from deleted tombstones inside a transaction, clean commit-to-parent merging.
   - Follow-ups: Named savepoints (`savepoint` / `rollback_to`), prefix or range scans across layered transactions, optimistic concurrency control across concurrent clients.
 
 - [ ] **Crash-Recoverable KV Store with Write-Ahead Log**
   - Tier: Core
-  - Starter: [exercises/wal_kv_store.py](exercises/wal_kv_store.py) | [tests/test_wal_kv_store.py](tests/test_wal_kv_store.py)
+  - Starter: [exercises/todo_wal_kv_store.py](exercises/todo_wal_kv_store.py) | [tests/test_wal_kv_store.py](tests/test_wal_kv_store.py)
   - What to build: File-backed key-value store that durably appends `set` and `delete` operations to a WAL, recovers state on reopen while tolerating a truncated trailing record, and supports atomic `compact()`.
   - Key concepts: Append-only durability, safe record framing for arbitrary UTF-8 payloads, torn-write recovery, atomic file replacement for log compaction.
   - Follow-ups: CRC32 checksums per record to detect mid-file corruption, group commit batching, periodic checkpoint files plus WAL truncation.
 
 - [ ] **In-Memory Inverted Index and Search Engine**
   - Tier: Core
-  - Starter: [exercises/inverted_index.py](exercises/inverted_index.py) | [tests/test_inverted_index.py](tests/test_inverted_index.py)
+  - Starter: [exercises/todo_inverted_index.py](exercises/todo_inverted_index.py) | [tests/test_inverted_index.py](tests/test_inverted_index.py)
   - What to build: Full-text search index supporting document add/update/delete, boolean `search_all` (AND) and `search_any` (OR), exact consecutive `search_phrase`, and TF-IDF `search_ranked`.
   - Key concepts: Positional postings lists, clean incremental re-indexing on document update/delete, phrase intersection, TF-IDF scoring.
   - Follow-ups: BM25 ranking, prefix/fuzzy query support, stop-word filtering and stemming, pagination cursors.
@@ -247,14 +247,14 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Thread-Safe Bounded Blocking Queue**
   - Tier: Core
-  - Starter: [exercises/bounded_blocking_queue.py](exercises/bounded_blocking_queue.py) | [tests/test_bounded_blocking_queue.py](tests/test_bounded_blocking_queue.py)
+  - Starter: [exercises/todo_bounded_blocking_queue.py](exercises/todo_bounded_blocking_queue.py) | [tests/test_bounded_blocking_queue.py](tests/test_bounded_blocking_queue.py)
   - What to build: Fixed-capacity FIFO queue with blocking `put(item, timeout_ms)` and `get(timeout_ms)` plus graceful `close()` that wakes waiters and lets consumers drain buffered items.
   - Key concepts: Condition-variable `while` predicate loops (spurious wakeup safety), deadline computation across waits, clean producer/consumer shutdown signaling.
   - Follow-ups: Separate `not_full` and `not_empty` condition variables, batch `put_many` / `get_many`, priority blocking queue.
 
 - [ ] **Fixed Thread Pool with Futures**
   - Tier: Core
-  - Starter: [exercises/thread_pool.py](exercises/thread_pool.py) | [tests/test_thread_pool.py](tests/test_thread_pool.py)
+  - Starter: [exercises/todo_thread_pool.py](exercises/todo_thread_pool.py) | [tests/test_thread_pool.py](tests/test_thread_pool.py)
   - What to build: Fixed-size worker pool supporting `submit(fn, *args, **kwargs)` returning a `TaskFuture` with `is_done` and `get_result(timeout_ms)`, optional bounded queue backpressure, exception propagation, and `shutdown(wait=True)`.
   - Key concepts: Decoupling task submission from execution, future state machine and synchronization, isolating worker threads from task exceptions, graceful drain on shutdown.
   - Follow-ups: Task cancellation before start, `shutdown(cancel_pending=True)`, dynamic worker scaling between `workers_min` and `workers_max` with idle timeout.
@@ -284,14 +284,14 @@ Twenty core components ship with ready-to-edit Python starter stubs under `exerc
 
 - [ ] **Distributed Lease / Lock Manager with Fencing Tokens**
   - Tier: Core
-  - Starter: [exercises/lease_lock_manager.py](exercises/lease_lock_manager.py) | [tests/test_lease_lock_manager.py](tests/test_lease_lock_manager.py)
+  - Starter: [exercises/todo_lease_lock_manager.py](exercises/todo_lease_lock_manager.py) | [tests/test_lease_lock_manager.py](tests/test_lease_lock_manager.py)
   - What to build: Exclusive resource lease coordinator supporting `acquire`, `renew`, `release`, `is_valid_token`, and `get_highest_token`, issuing strictly increasing per-resource fencing tokens across acquisitions.
   - Key concepts: Time-bounded leases vs permanent locks, fencing tokens to defend storage systems against paused/stale lock holders, non-reentrant renewal semantics.
   - Follow-ups: Thread-safe coordination, watch notifications when a resource becomes free, multi-resource lock acquisition with deadlock-free ordering.
 
 - [ ] **DAG Workflow Executor**
   - Tier: Core
-  - Starter: [exercises/dag_task_executor.py](exercises/dag_task_executor.py) | [tests/test_dag_task_executor.py](tests/test_dag_task_executor.py)
+  - Starter: [exercises/todo_dag_task_executor.py](exercises/todo_dag_task_executor.py) | [tests/test_dag_task_executor.py](tests/test_dag_task_executor.py)
   - What to build: Dependency-graph task runner that validates missing dependencies and cycles upfront, passes dependency outputs into each task, runs independent ready tasks concurrently up to `workers_max`, and halts downstream execution on failure.
   - Key concepts: Topological dependency tracking (in-degree readiness), upfront graph validation, parallel fan-out / fan-in execution, error propagation and cancellation.
   - Follow-ups: Per-task retries and timeouts, conditional/optional branches, caching/memoizing completed node outputs across reruns.

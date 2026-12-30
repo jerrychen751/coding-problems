@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-from lld.systems_components.exercises.ttl_cache import TTLCache
+try:
+    from lld.systems_components.exercises.ttl_cache import TTLCache  # pyright: ignore[reportMissingImports]
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.ttl_cache":
+        raise
+    from lld.systems_components.exercises.todo_ttl_cache import TTLCache  # pyright: ignore[reportMissingImports]
 
 
 class FakeClock:

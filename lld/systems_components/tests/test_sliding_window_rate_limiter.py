@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import unittest
 
-from lld.systems_components.exercises.sliding_window_rate_limiter import (
-    SlidingWindowRateLimiter,
-)
+try:
+    from lld.systems_components.exercises.sliding_window_rate_limiter import (  # pyright: ignore[reportMissingImports]
+        SlidingWindowRateLimiter,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.sliding_window_rate_limiter":
+        raise
+    from lld.systems_components.exercises.todo_sliding_window_rate_limiter import (  # pyright: ignore[reportMissingImports]
+        SlidingWindowRateLimiter,
+    )
 
 
 class FakeClock:

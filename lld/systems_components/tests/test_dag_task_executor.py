@@ -3,11 +3,20 @@ from __future__ import annotations
 import threading
 import unittest
 
-from lld.systems_components.exercises.dag_task_executor import (
-    CycleError,
-    DAGTaskExecutor,
-    TaskExecutionError,
-)
+try:
+    from lld.systems_components.exercises.dag_task_executor import (  # pyright: ignore[reportMissingImports]
+        CycleError,
+        DAGTaskExecutor,
+        TaskExecutionError,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.dag_task_executor":
+        raise
+    from lld.systems_components.exercises.todo_dag_task_executor import (  # pyright: ignore[reportMissingImports]
+        CycleError,
+        DAGTaskExecutor,
+        TaskExecutionError,
+    )
 
 
 class TestDAGTaskExecutor(unittest.TestCase):

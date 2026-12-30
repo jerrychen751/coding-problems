@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import unittest
 
-from lld.systems_components.exercises.token_bucket_rate_limiter import (
-    TokenBucketRateLimiter,
-)
+try:
+    from lld.systems_components.exercises.token_bucket_rate_limiter import (  # pyright: ignore[reportMissingImports]
+        TokenBucketRateLimiter,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.token_bucket_rate_limiter":
+        raise
+    from lld.systems_components.exercises.todo_token_bucket_rate_limiter import (  # pyright: ignore[reportMissingImports]
+        TokenBucketRateLimiter,
+    )
 
 
 class FakeClock:

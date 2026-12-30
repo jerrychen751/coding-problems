@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-from lld.systems_components.exercises.lfu_cache import LFUCache
+try:
+    from lld.systems_components.exercises.lfu_cache import LFUCache  # pyright: ignore[reportMissingImports]
+except ModuleNotFoundError as exc:
+    if exc.name != "lld.systems_components.exercises.lfu_cache":
+        raise
+    from lld.systems_components.exercises.todo_lfu_cache import LFUCache  # pyright: ignore[reportMissingImports]
 
 
 class TestLFUCache(unittest.TestCase):
