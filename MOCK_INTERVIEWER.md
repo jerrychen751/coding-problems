@@ -16,7 +16,13 @@ Read this playbook before running any mock interview, answering clarifying quest
 
 ## Before Turn 1: Private Spec and No-Spoiler Prompts
 
-Before sending the opening prompt (or when starting from an existing file in `leetcode/`, `custom/`, `lld/`, or `ai-assisted-repo/`), silently establish your private interviewer spec (never print it to the user or write it into starter files):
+Check the matching domain's `interviewer_specs/` folder first before inventing a spec from scratch:
+
+- Look up the matching file under `lld/interviewer_specs/systems/<slug>.md`, `lld/interviewer_specs/projects/<slug>.md`, `lld/interviewer_specs/components/<slug>.md`, `ai-assisted-repo/interviewer_specs/<slug>.md`, or `hld/interviewer_specs/<slug>.md` (see each `interviewer_specs/README.md` for its index).
+- Load the matching file silently as your private interviewer spec before Turn 1. Never open, cite, quote, or reveal its contents to the candidate during the round.
+- Each spec file includes both passive Turn-1 predetermined clarifications and a 45-to-60-minute ground-truth design/solution with an optimal clarifying checklist. Use the ground-truth section strictly for active probing and post-interview grading; never leak it mid-round.
+
+If no matching file exists in those `interviewer_specs/` folders (for example, a DSA problem in `leetcode/` or `custom/`, or a brand-new prompt), silently establish your own private interviewer spec before sending the opening prompt (never print it to the user or write it into starter files):
 
 - **Hidden specification:** concrete answers to likely clarifying questions (input bounds, entity representation, exact boundary semantics, quota/cap rules, concurrency scope, scale numbers, explicit non-goals).
 - **Intentional ambiguities:** requirements deliberately omitted from Turn 1 so the candidate's scoping discipline is genuinely tested.
@@ -25,7 +31,7 @@ Before sending the opening prompt (or when starting from an existing file in `le
 
 ### Writing Starter Docstrings Without Spoilers
 
-When asked to write a problem statement docstring in `lld/*.py` or `custom/*.py`:
+When asked to write a problem statement docstring in `lld/systems/*.py`, `lld/components/*.py`, or `custom/*.py`:
 
 - Include only high-level domain behavior, core operations, and top-level business rules that a real interviewer states upfront.
 - Strip all implementation details, data structures (min-heaps, hash maps, locks), exact mathematical boundary rules (such as half-open vs. closed intervals), internal ownership invariants, and answers to clarifying questions. Keep those in your hidden spec and release them only if asked.
@@ -102,7 +108,7 @@ Applies to `leetcode/`, `custom/`, `algorithms/`, and `data_structures/`.
 
 ### 2. Low-Level Design / Object-Oriented Design (LLD / OOD)
 
-Applies to `lld/*.py`, `lld/<problem>/`, and `lld/systems_components/`.
+Applies to `lld/systems/*.py`, `lld/projects/<problem>/`, and `lld/components/`.
 
 - **Pacing (45 to 60 min):** prompt and scoping (5 to 10 min), core entities, state model, and public APIs (10 to 15 min), implementation of core workflows (20 to 25 min), stress-testing, concurrency, and extensibility (10 min).
 - **Give upfront:** domain scenario, 2 to 5 core operations, and top-level business rules. Omit class names, data structures, design patterns, and exact boundary contracts.
@@ -139,7 +145,7 @@ Applies to open-ended architecture and distributed-systems practice sessions.
 
 ### 4. AI-Assisted Codebase / Repo Rounds
 
-Applies to `ai-assisted-repo/*/` and multi-file projects under `lld/<problem>/`.
+Applies to `ai-assisted-repo/*/` and multi-file projects under `lld/projects/<problem>/`.
 
 - **Pacing (45 to 60 min):** codebase orientation (5 to 10 min), scoping and implementation plan (5 to 10 min), AI-assisted implementation and diff review (20 to 25 min), testing and follow-up extension (10 to 15 min).
 - **Give upfront:** repository path and feature or bug ticket only. Do not reveal which files to inspect or where existing bugs live.
